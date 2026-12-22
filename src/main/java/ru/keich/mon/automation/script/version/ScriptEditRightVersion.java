@@ -16,7 +16,6 @@ import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.grid.ColumnTextAlign;
 import com.vaadin.flow.component.grid.Grid;
-import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.Header;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
@@ -56,6 +55,9 @@ public class ScriptEditRightVersion extends VerticalLayout {
 	private final Dialog diffDialog;
 	private final Button diffBtn;
 	private final List<CheckBoxChoosenState> choosenScripts;
+	private final String DIALOG_GRID_KEY_COL1 = "tag";
+	private final String DIALOG_GRID_KEY_COL2 = "newline";
+	private final String DIALOG_GRID_KEY_COL3 = "oldline";
 
 	public void setScriptName(String name) {
 		this.scriptName = name;
@@ -91,11 +93,14 @@ public class ScriptEditRightVersion extends VerticalLayout {
 		diffDialog.setHeight("70%");
 		var diffArea = new Grid<DiffRow>();
 		diffArea.addColumn(DiffRow::getTag)
-		.setHeader("");
+				.setHeader("")
+				.setKey(DIALOG_GRID_KEY_COL1);
 		diffArea.addColumn(DiffRow::getNewLine)
-		.setHeader("");
+				.setHeader("")
+				.setKey(DIALOG_GRID_KEY_COL2);
 		diffArea.addColumn(DiffRow::getOldLine)
-		.setHeader("");
+				.setHeader("")
+				.setKey(DIALOG_GRID_KEY_COL3);
 		diffArea.setPartNameGenerator((i)->{
 			switch (i.getTag()) {
 				case INSERT:
@@ -123,6 +128,9 @@ public class ScriptEditRightVersion extends VerticalLayout {
 										.toList();
 				
 				rows.addAll(gen.generateDiffRows(Arrays.asList(st.get(0).getCode().split("\n")), Arrays.asList(st.get(1).getCode().split("\n"))));
+				diffArea.getColumnByKey(DIALOG_GRID_KEY_COL1).setHeader(scriptName);
+				diffArea.getColumnByKey(DIALOG_GRID_KEY_COL2).setHeader(st.get(1).getId().toString());
+				diffArea.getColumnByKey(DIALOG_GRID_KEY_COL3).setHeader(st.get(0).getId().toString());
 			} catch(Exception ex) {
 				log.info(ex.toString());
 			}

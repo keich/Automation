@@ -41,7 +41,7 @@ import ru.keich.mon.automation.script.ui.ScriptNameDataProvider;
  */
 
 @Log
-public class ScriptEditRightVersion extends Div {
+public class ScriptEditRightVersion extends VerticalLayout {
 	record CheckBoxChoosenState(ScriptVersion sc, Consumer<Boolean> setCheckboxValue) {
 		@Override
 		public int hashCode() {
@@ -83,6 +83,7 @@ public class ScriptEditRightVersion extends Div {
 			Function<Instant, Optional<ScriptVersion>> getScriptVersionByInstant, Supplier<Boolean> setContent, Consumer<ScriptVersion> setScript) 
 	{
 		setStyle();
+		setHeightFull();
 		choosenScripts = new ArrayList<>();
 		
 		diffDialog = new Dialog();
@@ -107,7 +108,7 @@ public class ScriptEditRightVersion extends Div {
 					return null;
 			}
 		});
-		
+		diffArea.setHeightFull();
 		diffDialog.add(diffArea);
 		
 		diffBtn = new Button("Diff");
@@ -140,8 +141,6 @@ public class ScriptEditRightVersion extends Div {
 		versionField.getStyle().set("padding-left","15px");
 		header.add(versionField);
 
-		var layout = new VerticalLayout();
-		
 		grid = new Grid<ScriptVersion>();
 		grid.setItemsPageable(page-> versionsService.findAllByNameOrderByIdDesc(page.getPageSize(), page.getPageNumber(), scriptName));
 		grid.addComponentColumn(el-> new Span(el.getId().toString()))
@@ -156,17 +155,15 @@ public class ScriptEditRightVersion extends Div {
 		};
 		grid.addComponentColumn((sc) -> {
 			var btn = new Button("Send To IDE");
-			btn.addClickListener((evt)->
-				sendToIde.accept(sc)
-			);
+			btn.addClickListener((evt) -> sendToIde.accept(sc));
 			return btn;
 		}).setHeader("");
-		
+
 		grid.addComponentColumn((sc) -> {
 			var chk = new Checkbox();
 			chk.addClickListener((evnt) -> {
 				if (evnt.getSource().getValue()) {
-					if (choosenScripts.size() < 2) 
+					if (choosenScripts.size() < 2)
 						choosenScripts.add(new CheckBoxChoosenState(sc, chk::setValue));
 					else
 						evnt.getSource().setValue(false);
@@ -177,13 +174,11 @@ public class ScriptEditRightVersion extends Div {
 			});
 			return chk;
 		}).setHeader(diffBtn);
-		
-		grid.addItemDoubleClickListener((evnt) -> 
-			sendToIde.accept(evnt.getItem())
-		);
-		layout.add(grid);
-		
+
+		grid.addItemDoubleClickListener((evnt) -> sendToIde.accept(evnt.getItem()));
+		grid.setHeightFull();
+
 		this.add(header);
-		this.add(layout);
+		this.add(grid);
 	}
 }

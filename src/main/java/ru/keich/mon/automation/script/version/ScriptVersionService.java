@@ -46,7 +46,7 @@ public class ScriptVersionService {
 
 	public Stream<ScriptVersion> findAllByName(int pSize, int page, String name) {
 		return _scriptVersionRepo
-				.findAllByNameOrderById(name, PageRequest.of(page, pSize)).stream();
+				.findAllByNameOrderByIdDesc(name, PageRequest.of(page, pSize)).stream();
 	}
 	public Stream<Instant> findAllInstantByName(int pSize, int page, String name) {
 		return _scriptVersionRepo

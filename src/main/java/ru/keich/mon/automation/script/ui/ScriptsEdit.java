@@ -44,7 +44,6 @@ public class ScriptsEdit extends Div implements BeforeEnterObserver {
 	private final ScriptService scriptService;
 	private final ScheduleService scheduleService;
 	private final ScriptVersionService scriptVersionService;
-	private final ScriptVersionDataProvider dataProviderVersion;
 	private final ScriptEditRightVersion scriptEditRightVersion;
 
 	public ScriptsEdit(ScriptService scriptService, ScheduleService scheduleService,
@@ -60,9 +59,8 @@ public class ScriptsEdit extends Div implements BeforeEnterObserver {
 
 		var dataHierarchicaProvider = new ScriptHierarchicalDataProvider(scriptService);
 		var dataProvider = new ScriptNameDataProvider(scriptService);
-		dataProviderVersion = new ScriptVersionDataProvider(scriptVersionService);
 
-		right = new ScriptsEditRight(dataProvider, this::save, this::delete, this::run, dataProviderVersion,
+		right = new ScriptsEditRight(dataProvider, this::save, this::delete, this::run,
 				this::getScriptVersionByInstant, this::setRightContentOnVersions);
 		left = new ScriptsEditLeft(dataHierarchicaProvider, this::setScript, right::addNew, scriptService);
 		split = new SplitLayout(left, right);
@@ -101,7 +99,6 @@ public class ScriptsEdit extends Div implements BeforeEnterObserver {
 	}
 	
 	void setScript(Script script) {
-		dataProviderVersion.setScriptName(script.getName());
 		right.setScript(script);
 	}
 

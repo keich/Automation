@@ -1,13 +1,13 @@
 package ru.keich.mon.automation.script.version;
 
+import java.time.Instant;
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import ru.keich.mon.automation.script.version.dataProviderDto.IScriptVersionIdQuery;
 import ru.keich.mon.automation.script.version.dataProviderDto.IScriptVersionLatestVersionQuery;
-import java.util.Optional;
-import org.springframework.data.domain.Pageable;
-import java.util.List;
-import java.time.Instant;
 
 /*
  * Copyright 2026 the original author or authors.
@@ -27,8 +27,6 @@ import java.time.Instant;
 
 public interface ScriptVersionRepository extends JpaRepository<ScriptVersion, Integer> {
 	public Optional<IScriptVersionLatestVersionQuery> findFirstByNameOrderByVersionDesc(String name);
-	public List<IScriptVersionIdQuery> findAllInstantByNameOrderById(String name, Pageable page);
 	public List<ScriptVersion> findAllByNameOrderByIdDesc(String name, Pageable page);
-	public int countByName(String name);
 	public Optional<ScriptVersion> findById(Instant id);
 }

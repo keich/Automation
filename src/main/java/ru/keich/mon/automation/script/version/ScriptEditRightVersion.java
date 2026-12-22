@@ -3,7 +3,6 @@ package ru.keich.mon.automation.script.version;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
@@ -144,10 +143,7 @@ public class ScriptEditRightVersion extends Div {
 		var layout = new VerticalLayout();
 		
 		grid = new Grid<ScriptVersion>();
-		grid.setItemsPageable(page->{
-			var data = versionsService.findAllByName(page.getPageSize(), page.getPageNumber(), scriptName).sorted(Comparator.reverseOrder()).toList();
-			return data;
-		});
+		grid.setItemsPageable(page-> versionsService.findAllByNameOrderByIdDesc(page.getPageSize(), page.getPageNumber(), scriptName));
 		grid.addComponentColumn(el-> new Span(el.getId().toString()))
 				.setHeader("")
 				.setTextAlign(ColumnTextAlign.CENTER)

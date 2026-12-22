@@ -91,7 +91,6 @@ public class ScriptsEditRight extends VerticalLayout {
 
 	public ScriptsEditRight(BackEndDataProvider<String, String> dataProvider, Consumer<ScriptVersionSave> save,
 			Function<Script, Boolean> delete, BiConsumer<Script, ScriptCallBack> run,
-			BackEndDataProvider<Instant, String> dataProviderScriptVersion,
 			Function<Instant, Optional<ScriptVersion>> getScriptVersionByInstant, Function<String,Boolean> setRightContentOnVersions) {
 		var header = new Header();
 		header.setWidthFull();

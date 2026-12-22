@@ -80,7 +80,6 @@ public class ScriptEditRightVersion extends Div {
 		getElement().appendChild(el);
 	}
 	
-	Instant currentId;
 	public ScriptEditRightVersion(ScriptVersionService versionsService, ScriptNameDataProvider nameProvider, 
 			Function<Instant, Optional<ScriptVersion>> getScriptVersionByInstant, Supplier<Boolean> setContent, Consumer<ScriptVersion> setScript) 
 	{
@@ -147,25 +146,12 @@ public class ScriptEditRightVersion extends Div {
 		grid = new Grid<ScriptVersion>();
 		grid.setItemsPageable(page->{
 			var data = versionsService.findAllByName(page.getPageSize(), page.getPageNumber(), scriptName).sorted(Comparator.reverseOrder()).toList();
-			if (!data.isEmpty())
-				currentId = data.get(0).getId();
 			return data;
 		});
-		grid.addComponentColumn(el->{
-			var text = new Span(el.getId().toString());
-			if (el.getId().equals(currentId)) {
-				text.setText("current");
-				text.getStyle()
-					.set("background-color","#C0C0E2")
-					.set("border","2px, solid, #333381")
-					.set("border-radius","25px")
-					.set("padding", "3px")
-					.set("color", "#333381")
-					.set("box-shadow","0px 0px 10px #52529C");
-			}
-			
-			return text;
-		}).setHeader("").setTextAlign(ColumnTextAlign.CENTER).getStyle().set("padding","10px");
+		grid.addComponentColumn(el-> new Span(el.getId().toString()))
+				.setHeader("")
+				.setTextAlign(ColumnTextAlign.CENTER)
+				.getStyle().set("padding","10px");
 		
 		grid.addColumn(ScriptVersion::getNote).setHeader("NOTE");
 		Consumer<ScriptVersion> sendToIde = (sc) -> {
